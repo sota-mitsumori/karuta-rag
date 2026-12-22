@@ -137,6 +137,13 @@ PDF文書を更新した場合は、インデックスを再構築してくだ�
 make index
 ```
 
+### 画面の CSS と JavaScript
+
+外部の CDN は使わず、`static/` から配信しています（Google Analytics を除く）。
+
+- `static/app.css`: `templates/` で使っている Tailwind のクラスだけをまとめたもの。クラスを変えたら `make css` で作り直し、一緒にコミットしてください（Node.js が必要）。Render のビルドでは作りません
+- `static/vendor/`: marked と DOMPurify。更新するときは、npm のパッケージから新しい版を取ってファイル名の版番号も変えてください
+
 ## 注意事項
 
 - OpenAI APIキーが必要です
